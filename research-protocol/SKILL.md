@@ -11,4 +11,4 @@ The literature squad produces `search_log.md`, `candidates.json`, paper cards, `
 
 Only the GAP squad leader may request a supplement. Preserve GAP IDs and revision history. Increment `supplement_round` once per accepted request, at most five. Stop after two consecutive rounds with zero new relevant papers. Record remaining gaps as `insufficient_evidence`. See [state and handoff](references/state-and-handoff.md) before a transition, and [taxonomy](references/taxonomy.yaml) before setting tags or properties.
 
-Validate the report directory with `python research-protocol/scripts/validate.py <library-root> <issue-id> [literature|gap|final]`. Do not advance the Issue when validation fails. Human review selects, parks, or rejects GAPs; no agent may approve a direction or launch experiments.
+Validate the report directory with `python3 research-protocol/scripts/validate.py <library-root> <issue-id> [literature|gap|final]`. Do not advance the Issue when validation fails. Human review selects, parks, or rejects GAPs; no agent may approve a direction or launch experiments.
