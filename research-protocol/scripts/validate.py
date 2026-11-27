@@ -23,6 +23,8 @@ def validate(root: Path, issue: str, stage: str):
         except (ValueError, UnicodeDecodeError) as e:
             errors.append(f'invalid {name}: {e}'); return {}
     state, handoff, candidates = map(load, ('state.json','handoff.json','candidates.json'))
+    for name, obj in [('state.json',state),('handoff.json',handoff),('candidates.json',candidates)]:
+        if not obj: errors.append(f'{name} must be a nonempty object')
     for name, obj in [('state',state),('handoff',handoff),('candidates',candidates)]:
         if obj and obj.get('issue_id') != issue: errors.append(f'{name}.issue_id mismatch')
     for name, obj in [('state',state),('handoff',handoff)]:
@@ -38,6 +40,9 @@ def validate(root: Path, issue: str, stage: str):
         if request_path.is_file():
             try:
                 request = json.loads(request_path.read_text())
+                if not isinstance(request, dict):
+                    errors.append('supplement-request.json must be an object')
+                    request = {}
                 if request.get('status') == 'requested':
                     if type(rounds) is int and rounds >= 5: errors.append('supplement blocked: five-round limit')
                     if type(streak) is int and streak >= 2: errors.append('supplement blocked: two empty rounds')
