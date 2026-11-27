@@ -1,0 +1,9 @@
+{
+  "request_id": "ISSUE_ID-R01",
+  "round": 1,
+  "gap_ids": ["G01"],
+  "unresolved_questions": [],
+  "suggested_queries": [],
+  "expected_evidence": [],
+  "status": "requested"
+}

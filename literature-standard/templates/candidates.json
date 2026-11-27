@@ -1,0 +1,15 @@
+{
+  "issue_id": "ISSUE_ID",
+  "papers": [
+    {
+      "paper_id": "arxiv-0000.00000",
+      "title": "",
+      "doi": null,
+      "arxiv_id": null,
+      "url": "",
+      "tier": "possible",
+      "reason": "",
+      "found_in": []
+    }
+  ]
+}

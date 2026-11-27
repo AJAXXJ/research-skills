@@ -1,0 +1,3 @@
+# GAP evaluation
+
+Each GAP file contains: ID, revision, source literature commit, question, known work and specific limitation, proposed contribution, testable hypothesis, falsification condition, datasets and access, baselines, metrics, expected discriminating comparison, threats/confounds, supporting and opposing citations, critic's independent search record, five score components, decision, unresolved questions, and revision history. Use `unknown` rather than inventing an answer. Citations must resolve to a card or a verified reference. A score is an aid to human review, not a probability of publication.

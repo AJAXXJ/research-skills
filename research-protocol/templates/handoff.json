@@ -1,0 +1,8 @@
+{
+  "issue_id": "ISSUE_ID",
+  "branch": "research/ISSUE_ID",
+  "stage": "literature",
+  "source_commit": "pending_commit",
+  "artifacts": [],
+  "checks": []
+}

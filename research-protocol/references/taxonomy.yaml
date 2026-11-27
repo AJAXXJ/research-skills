@@ -1,0 +1,9 @@
+topics: [topic/emotion, topic/absa, topic/uncertainty, topic/segmentation]
+methods: [method/transformer, method/llm, method/vae, method/gnn, method/conformal-prediction]
+risks: [risk/novelty, risk/evidence, risk/data, risk/compute, risk/reproducibility]
+values: [value/theoretical, value/methodological, value/empirical, value/application]
+properties:
+  research: [研究领域, 研究类型, 检索时间范围, 目标发表渠道, 算力约束]
+  literature: [检索论文数, 精读论文数, 摘要卡片数]
+  gap: [候选 GAP 数量, 推荐 GAP 数量]
+  execution: [回补轮数, 研究结论, 研究分支, 报告地址]
