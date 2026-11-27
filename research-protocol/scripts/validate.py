@@ -34,6 +34,16 @@ def validate(root: Path, issue: str, stage: str):
         supplements = state.get('supplements')
         if not isinstance(supplements, list) or type(rounds) is int and len(supplements) != rounds:
             errors.append('supplements must match supplement_round')
+        request_path = folder / 'supplement-request.json'
+        if request_path.is_file():
+            try:
+                request = json.loads(request_path.read_text())
+                if request.get('status') == 'requested':
+                    if type(rounds) is int and rounds >= 5: errors.append('supplement blocked: five-round limit')
+                    if type(streak) is int and streak >= 2: errors.append('supplement blocked: two empty rounds')
+                    if not request.get('gap_ids') or not request.get('unresolved_questions') or not request.get('suggested_queries') or not request.get('expected_evidence'):
+                        errors.append('supplement request lacks target questions, queries, or evidence')
+            except (ValueError, UnicodeDecodeError) as e: errors.append(f'invalid supplement-request.json: {e}')
     if handoff:
         expected = 'review' if stage == 'final' else stage
         if handoff.get('stage') != expected: errors.append(f'handoff.stage must be {expected}')
